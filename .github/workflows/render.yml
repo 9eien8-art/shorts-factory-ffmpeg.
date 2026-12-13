@@ -20,6 +20,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
+      - name: Download Russian narration
+        run: |
+          curl -L --fail --retry 2 \
+            "https://resource2.heygen.ai/text_to_speech/e9df605d555c4c1e9dd5fe64d423978a/655364e79506483a8f768ba50199cbb4/id=f1dd3fc2c111470e9a12b4db61df3753.mp3" \
+            -o voice.mp3
+          test -s voice.mp3
+
       - name: Render vertical video
         run: |
           bash ffmpeg_template.sh
