@@ -1,0 +1,33 @@
+name: Build Shorts Video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Render vertical video
+        run: |
+          bash ffmpeg_template.sh
+
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: finished-short
+          path: shorts_output.mp4
+          if-no-files-found: error
+          retention-days: 3
