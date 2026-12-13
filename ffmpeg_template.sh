@@ -30,7 +30,7 @@ for file in "${inputs[@]}"; do cmd+=(-i "$file"); done
 
 filter=""
 for i in {0..3}; do
-  filter+="[$i:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,trim=duration=10,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=10,format=yuv420p[v$i];"
+  filter+="[$i:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=10,trim=duration=10,format=yuv420p[v$i];"
 done
 filter+="[v0][v1][v2][v3]concat=n=4:v=1:a=0[vbase]"
 
